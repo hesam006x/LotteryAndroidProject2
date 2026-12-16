@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'LotteryAndroidProject-ready.zip'
+      - 'LotteryAndroidProject-final.zip'
       - '.github/workflows/build-apk.yml'
 
 jobs:
@@ -29,7 +29,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -q LotteryAndroidProject-ready.zip -d project
+          unzip -q LotteryAndroidProject-final.zip -d project
           PROJECT_DIR=$(find project -name settings.gradle -printf '%h\n' -quit)
           if [ -z "$PROJECT_DIR" ]; then
             echo "settings.gradle not found"
